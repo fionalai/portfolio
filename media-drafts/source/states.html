@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>body{width:1250px;height:910px;background:#F1EFF4;font-family:'DM Sans'}.c{position:absolute;background:url('assets/book4time/calendar-flow-cards.png') no-repeat;background-size:calc(13722px*var(--k));border-radius:5px}.l{position:absolute;font-size:14px;font-weight:500;color:#555}</style><script>
+const k=.38,ox=1560,oy=420;const S=[['Default',40,60,46,72,1107,466],['Already in cart',40,300,54,570,1107,425],['Call to book',40,525,46,3227,1107,566],['Selected and expanded',500,60,46,1058,1107,2060],['Mobile: default',960,60,1206,72,656,777],['Mobile: already in cart',960,415,1206,939,656,658]];
+for(const[n,x,y,sx,sy,w,h]of S)document.write(`<div class="l" style="left:${x}px;top:${y-28}px">${n}</div><div class="c" style="--k:${k};left:${x}px;top:${y}px;width:${w*k}px;height:${h*k}px;background-position:${-(sx+ox)*k}px ${-(sy+oy)*k}px"></div>`)
+</script>
