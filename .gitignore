@@ -1,3 +1,4 @@
 .DS_Store
 .fuse_hidden*
 .claude/settings.local.json
+media-drafts/

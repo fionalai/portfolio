@@ -624,6 +624,17 @@
     @media (max-width: 360px) {
       .nav-links a, .nav-links a.active { padding: 0.5rem 0.75rem; }
     }
+
+    /* Clips and lead image */
+    .cs-lead { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem 0; }
+    .cs-lead img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px; }
+    .cs-figure-visual.clip { position: relative; padding: 0; min-height: 0; }
+    .cs-figure-visual.clip video { display: block; width: 100%; height: auto; }
+    .cs-figure-visual.clip-narrow video { max-width: 460px; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+    .clip-toggle { position: absolute; right: 0.75rem; bottom: 0.75rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(17,17,17,0.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+    .clip-toggle:hover { background: #111; }
+    .clip-toggle:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+    @media (max-width: 768px) { .cs-lead { padding: 1.5rem 1.5rem 0; } .cs-lead img { border-radius: 12px; } .clip-toggle { left: 0; right: auto; bottom: 0; background: transparent; } .clip-toggle:hover { background: transparent; } .clip-toggle svg { box-sizing: content-box; width: 10px; height: 10px; padding: 8px; border-radius: 50%; background: rgba(17,17,17,0.72); } }
   </style>
 </head>
 <body>
@@ -648,8 +659,8 @@
       <span class="tag">0-to-1</span>
     </div>
 
-    <h1>The first multi-day booking flow luxury resorts could actually trust</h1>
-    <p class="cs-hero-sub">Designing Agilysys's first multi-day booking experience, reducing errors by up to 53%, cutting support tickets by 57%, and securing a major resort group as the first of a new enterprise sales category.</p>
+    <h1>The first multi-day booking flow luxury resorts could trust</h1>
+    <p class="cs-hero-sub">I designed Agilysys's first multi-day booking experience. It reduced errors by up to 53%, cut support tickets by 57%, and secured a major resort group as the first in a new enterprise sales category.</p>
   </div>
 
   <div class="cs-overview">
@@ -665,6 +676,10 @@
       <label>Scope</label>
       <span>Research, UX, Design system</span>
     </div>
+  </div>
+
+  <div class="cs-lead">
+    <img src="assets/book4time/overview.jpg" width="2000" height="1000" alt="The multi-day booking flow on desktop and mobile, with a scheduling conflict flagged and an itinerary summary" />
   </div>
 
   <div class="impact-bar">
@@ -686,42 +701,36 @@
 
     <!-- CONTEXT -->
     <div class="cs-section">
-      <p class="cs-section-label">01 — Context</p>
-      <h2>A platform that couldn't keep up with its own customers</h2>
-      <p>Agilysys (formerly Book4Time) powers spa, wellness, and hospitality operations across luxury resort properties worldwide. But the platform had a critical gap: it only supported single-day appointments. Guests booking multi-day wellness retreats, which are common at high-end resorts, had no way to plan their full stay in one session.</p>
-      <p>The result was accidental double-bookings, excessive staff workload resolving scheduling conflicts, and lost revenue from empty activity slots. The bottleneck was preventing the business from winning enterprise clients who required it.</p>
-
-      <div class="callout">
-        <p style="font-size:0.6875rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-muted);font-family:var(--sans);font-style:normal;margin-bottom:0.75rem;">From competitor audit</p>
-        <p>Every competitor had the same failure point: conflict detection surfaced at checkout, after the guest had already committed to an itinerary. The opportunity was to move it upstream, to the moment of selection, before any commitment was made.</p>
-      </div>
+      <p class="cs-section-label">01 · Context</p>
+      <h2>The platform only handled one day at a time</h2>
+      <p>Luxury resorts worldwide run their spa, wellness, and hospitality operations on Agilysys (formerly Book4Time). But the platform only supported single-day appointments. Guests booking multi-day wellness retreats, which are common at high-end resorts, had no way to plan their full stay in one session. That gap also kept the business from winning enterprise clients who required multi-day booking.</p>
     </div>
 
     <!-- PROBLEM -->
     <div class="cs-section">
-      <p class="cs-section-label">02 — Problem</p>
-      <h2>Two problems, one broken experience</h2>
-      <p>The booking failure had a user side and a business side, and each made the other worse.</p>
+      <p class="cs-section-label">02 · Problem</p>
+      <h2>What was going wrong for guests and the business</h2>
+      <p>The user problem and the business problem made each other worse.</p>
 
       <div class="process-steps">
         <div class="process-step">
           <div class="step-num">User</div>
           <h3>Lost mid-booking</h3>
-          <p>Guests couldn't track what they'd already booked across multiple days, triggering constant back-navigation and front-desk calls to complete reservations.</p>
+          <p>Guests couldn't track what they'd already booked across multiple days, so they kept navigating back and calling the front desk to complete reservations.</p>
         </div>
         <div class="process-step">
           <div class="step-num">Business</div>
           <h3>Compounding errors</h3>
-          <p>No multi-day support meant double-bookings, empty slots, and a high-touch manual conflict resolution process that couldn't scale to enterprise clients.</p>
+          <p>The business had accidental double-bookings, revenue lost to empty activity slots, and staff spending too much time resolving conflicts by hand. None of that could scale to enterprise clients.</p>
         </div>
       </div>
     </div>
 
     <!-- RESEARCH -->
     <div class="cs-section">
-      <p class="cs-section-label">03 — Research</p>
-      <h2>Grounding decisions in operations, not assumptions</h2>
-      <p>I combined staff interviews, session replays, and a competitor audit to find the root causes.</p>
+      <p class="cs-section-label">03 · Research</p>
+      <h2>Finding the root causes</h2>
+      <p>I combined staff interviews, session replays, and a competitor audit.</p>
 
       <div class="research-grid">
         <div class="research-card">
@@ -730,7 +739,7 @@
           <ul>
             <li>Revenue lost to accidental double-bookings</li>
             <li>Real-time conflict detection flagged as critical</li>
-            <li>High manual resolution rate forced onto staff daily</li>
+            <li>Staff resolving a high rate of conflicts by hand, every day</li>
           </ul>
         </div>
         <div class="research-card">
@@ -739,7 +748,7 @@
           <ul>
             <li>Users couldn't recall what they'd already booked</li>
             <li>Constant back-navigation throughout the flow</li>
-            <li>Clear need for a persistent, always-visible itinerary</li>
+            <li>Needed an itinerary that stays visible throughout</li>
           </ul>
         </div>
         <div class="research-card">
@@ -753,14 +762,15 @@
         </div>
       </div>
 
-      <p>Three findings shaped every design decision that followed: guests couldn't track what they'd booked, every competitor detected conflicts too late, and staff were resolving manually what the product should catch automatically. The problem was structural, so the solution had to be too.</p>
+      <p>Three findings shaped every design decision that followed: guests couldn't track what they'd booked, every competitor detected conflicts too late, and staff were fixing by hand what the product should have caught. These were structural problems, so the solution had to be structural too.</p>
+      <p>The competitors' weak spot was also our opening. They flagged conflicts at checkout, after guests had committed to an itinerary. We could catch them while guests were still choosing.</p>
     </div>
 
     <!-- A/B TESTING -->
     <div class="cs-section">
-      <p class="cs-section-label">04 — Key decision</p>
-      <h2>The date-selector decision that cut conflicts by 27%</h2>
-      <p>Date selection was the highest-stakes design decision, because getting it wrong would cascade errors through the entire booking flow. I tested two different models.</p>
+      <p class="cs-section-label">04 · Key decision</p>
+      <h2>The date selector that cut conflicts by 27% in testing</h2>
+      <p>Date selection was the highest-stakes design decision, because getting it wrong would cascade errors through the entire booking flow. I tested two models.</p>
 
       <div class="ab-grid">
         <div class="ab-card">
@@ -777,7 +787,7 @@
           <p class="ab-label">Version B <span class="ab-winner-badge">Selected</span></p>
           <h3>Calendar Selector</h3>
           <ul>
-            <li>Only valid dates within check-in/out range selectable</li>
+            <li>Only dates within the check-in/out range can be selected</li>
             <li>Users reported feeling more in control</li>
             <li>27% fewer conflicts recorded during testing</li>
             <li>"I know exactly where everything is in my week."</li>
@@ -790,96 +800,101 @@
           <div class="cs-figure-visual" style="padding:0;min-height:auto;">
             <img src="assets/book4time/5-day-selector.png" style="width:100%;display:block;" alt="Version A – 5-Day Quick Selector" />
           </div>
-          <div class="cs-figure-caption">Version A — 5-Day Quick Selector</div>
+          <div class="cs-figure-caption">Version A: 5-Day Quick Selector</div>
         </div>
         <div class="cs-figure" style="margin:0;">
           <div class="cs-figure-visual" style="padding:0;min-height:auto;">
             <img src="assets/book4time/calendar-selector.png" style="width:100%;display:block;" alt="Version B – Calendar Selector" />
           </div>
-          <div class="cs-figure-caption">Version B — Calendar Selector (selected)</div>
+          <div class="cs-figure-caption">Version B: Calendar Selector (selected)</div>
         </div>
       </div>
 
-      <p>Version B matched how guests actually plan a retreat: around their arrival and departure. Only allowing selections within the confirmed check-in/check-out window looked like a limitation, but it was what guests wanted. They didn't need unlimited flexibility. They needed a clear window to plan within. Version A gave them more choices and more errors. Version B gave them fewer choices and 27% fewer conflicts.</p>
+      <p>Version B matched how guests plan a retreat, which is around their arrival and departure. Limiting selections to the confirmed check-in/check-out window sounds restrictive, but guests wanted a clear window to plan within more than they wanted unlimited flexibility. The trade-off was speed, because Version A was faster for short stays.</p>
     </div>
 
     <!-- SOLUTIONS -->
     <div class="cs-section">
-      <p class="cs-section-label">05 — Solutions</p>
+      <p class="cs-section-label">05 · Solutions</p>
       <h2>Three design decisions that changed the flow</h2>
 
       <p class="nda-note">Final designs adjusted per NDA. Contact <a href="mailto:fionaqylai@gmail.com" style="color:var(--fg);">fionaqylai@gmail.com</a> for the full case study.</p>
 
       <span class="addresses" style="margin-top:2rem;">Answers: Lost mid-booking</span>
       <h3 style="font-size:1.0625rem;font-weight:500;margin-bottom:0.75rem;">1. Persistent itinerary summary</h3>
-      <p>The single biggest insight from session replays was "I can't remember what I booked already." The solution was a sticky right-hand panel on desktop that updates in real time through the whole booking session, with no extra navigation. On mobile, where a sticky panel would take up too much of the screen, a bottom sheet opens on demand so the itinerary stays one tap away.</p>
+      <p>The biggest insight from the session replays was "I can't remember what I booked already." So on desktop, a sticky panel on the right updates in real time through the whole booking session, with no extra navigation. On mobile, where a sticky panel would take up too much of the screen, a bottom sheet opens on demand so the itinerary stays one tap away.</p>
 
       <!-- Itinerary visual -->
       <div class="cs-figure">
-        <div class="cs-figure-visual" style="padding:0;min-height:auto;">
-          <img src="assets/book4time/summary cart scroll.png" style="width:100%;display:block;" alt="Summary panel stays in view as the left content scrolls through service listings" />
+          <div class="cs-figure-visual" style="padding:0;min-height:auto;">
+            <img src="assets/book4time/summary-scroll-desktop.png" width="1960" height="902" style="width:100%;height:auto;display:block;" alt="The summary panel stays in the same place as a guest scrolls from the calendar down to a service" loading="lazy" />
+          </div>
+          <div class="cs-figure-caption">Fig 01. On desktop, the summary stays in view as guests scroll.</div>
         </div>
-        <div class="cs-figure-caption">Fig 01 — Persistent summary panel: stays fixed at right while guests scroll through services and activities across multiple days</div>
-      </div>
+      <div class="cs-figure">
+          <div class="cs-figure-visual clip clip-narrow" style="background:#EFEEF4;">
+            <video class="clip-video" src="assets/book4time/mobile-summary.mp4" poster="assets/book4time/mobile-summary.jpg" width="1170" height="1290" muted loop playsinline controls preload="none" aria-label="Opening and closing the itinerary summary on mobile"></video>
+          </div>
+          <div class="cs-figure-caption">Fig 02. On mobile, the summary opens from the bottom of the screen.</div>
+        </div>
 
       <span class="addresses" style="margin-top:2rem;">Answers: Compounding errors</span>
       <h3 style="font-size:1.0625rem;font-weight:500;margin-bottom:0.75rem;">2. Real-time conflict detection</h3>
-      <p>Rather than surfacing scheduling conflicts at checkout (a common failure in competitor audits), the system flagged conflicts inline as guests made selections. This moved error prevention upstream, catching problems at the moment of selection instead of after the guest had committed to a full itinerary.</p>
+      <p>The system flags scheduling conflicts inline, as guests make selections, so problems get caught before they've committed to a full itinerary. A time that overlaps another booking can't be picked, and the rest of the list updates as the itinerary fills up.</p>
       <div class="cs-figure">
-        <div class="cs-figure-visual" style="padding:0;min-height:auto;">
-          <img src="assets/book4time/conflicts.png" style="width:100%;display:block;" alt="Inline conflict detection: scheduling conflicts flagged at the moment of selection" />
+          <div class="cs-figure-visual clip">
+            <video class="clip-video" src="assets/book4time/time-conflict.mp4" poster="assets/book4time/time-conflict.jpg" width="1920" height="1200" muted loop playsinline controls preload="none" aria-label="A guest books a 2:30pm facial. The 3:00pm yoga class is flagged as a conflict, the 3:00pm massage time is blocked, and the guest picks 4:00pm instead"></video>
+          </div>
+          <div class="cs-figure-caption">Fig 03. Booking a 2:30pm facial flags the 3:00pm yoga class and blocks the 3:00pm massage, so the guest picks 4:00pm.</div>
         </div>
-        <div class="cs-figure-caption">Fig 02 — Inline conflict detection: conflicts surface at the moment of selection, not at checkout</div>
-      </div>
 
       <h3 style="font-size:1.0625rem;font-weight:500;margin-bottom:0.75rem;margin-top:2rem;">3. Design system contribution</h3>
-      <p>The new booking work had to fit cleanly with the rest of the product. I audited reuse opportunities across existing flows and extended core patterns (cards, date-picker, summary modules) to support multi-day logic instead of building new ones. The new components (the itinerary summary card, the conflict indicator, and the edit badge) were documented with full interaction states, responsive rules, and usage guidelines, so any engineer picking up the handoff could implement them correctly without a sync.</p>
+      <p>The new booking work had to fit cleanly with the rest of the product. I looked for what we could reuse across existing flows and extended the core patterns (cards, date picker, summary modules) to support multi-day logic instead of building new ones. The new components (the itinerary summary card, the conflict indicator, and the edit badge) were documented with full interaction states, responsive rules, and usage guidelines, so any engineer could build them correctly from the handoff without a sync.</p>
       <div class="cs-figure" style="margin:2rem 0;">
         <div class="cs-figure-visual" style="padding:0;min-height:auto;">
           <img src="assets/book4time/WELLNESS FLOW DS.png" style="width:100%;display:block;" alt="Wellness flow design system components" />
         </div>
-        <div class="cs-figure-caption">Fig 03 — Wellness flow design system: components extended to support multi-day logic, documented with interaction states and responsive rules for engineering handoff</div>
+        <div class="cs-figure-caption">Fig 04. Wellness flow design system: components extended to support multi-day logic, documented with interaction states and responsive rules for engineering handoff</div>
       </div>
     </div>
 
     <!-- PHASE 2 -->
     <div class="cs-section">
-      <p class="cs-section-label">06 — Phase 2</p>
+      <p class="cs-section-label">06 · Phase 2</p>
       <h2>Edit functionality without new back-end scope</h2>
 
-      <p>Returning guests needed to modify existing reservations, but a separate back-end flow was out of scope for engineering. My solution was to reuse 95% of the original booking components.</p>
-      <p>Returning guests land on their existing booking summary. Confirmed appointments display with a <strong style="color:var(--fg);font-weight:500;">Cancel</strong> option, which cancels an already-checked-out booking. Newly browsed services not yet booked show a <strong style="color:var(--fg);font-weight:500;">Remove</strong> option instead, which simply drops them from the in-progress selection without touching any confirmed reservation.</p>
-      <p>Tapping "Edit" reopens the original configuration component in context, and newly added services get a badge so changes are clear. The same components handle two distinct actions, which gave us full functionality with minimal new development.</p>
+      <p>Returning guests needed to modify existing reservations, but a separate back-end flow was out of scope for engineering. So I reused 95% of the original booking components.</p>
+      <p>Returning guests land on their existing booking summary. Each confirmed appointment has a <strong style="color:var(--fg);font-weight:500;">Cancel</strong> option, which cancels a booking they've already checked out. Services they've browsed but not booked have a <strong style="color:var(--fg);font-weight:500;">Remove</strong> option, which drops them from the in-progress selection and leaves confirmed reservations alone.</p>
+      <p>Tapping "Edit" reopens the original configuration component in context, and newly added services get a badge so changes are clear. Because the same components handle both actions, we got full functionality with minimal new development.</p>
       <div class="cs-figure">
         <div class="cs-figure-visual" style="padding:0;min-height:auto;">
           <img src="assets/book4time/adding-items-in-cart.png" style="width:100%;display:block;" alt="Edit flow: returning guests modify their existing booking using the same configuration components, 95% component reuse, no new back-end scope" />
         </div>
-        <div class="cs-figure-caption">Fig 04 — Edit flow: returning guests modify their existing booking using the same configuration components, 95% component reuse, no new back-end scope</div>
+        <div class="cs-figure-caption">Fig 05. Edit flow: returning guests modify their existing booking using the same configuration components, 95% component reuse, no new back-end scope</div>
       </div>
     </div>
 
     <!-- OUTCOMES -->
     <div class="cs-section">
-      <p class="cs-section-label">07 — Outcomes</p>
-      <h2>Results that moved the business</h2>
+      <p class="cs-section-label">07 · Outcomes</p>
+      <h2>Fewer errors, fewer tickets, and a first major resort group</h2>
 
       <ul class="outcome-list">
-        <li>40–53% reduction in booking errors</li>
+        <li>40–53% fewer booking errors</li>
         <li>57% fewer support tickets from guests mid-flow</li>
-        <li>Secured the first major resort group, making multi-day booking a sales differentiator for future enterprise deals</li>
-        <li>Enabled fully self-service multi-day bookings for the first time on the platform</li>
-        <li>Edit functionality delivered without additional back-end scope, saving weeks of development</li>
+        <li>Secured the first major resort group, which made multi-day booking a sales differentiator for future enterprise deals</li>
+        <li>Fully self-service multi-day booking, a first for the platform</li>
+        <li>Edit functionality was delivered without additional back-end scope, which saved weeks of development</li>
       </ul>
 
     </div>
 
     <!-- REFLECTION -->
     <div class="cs-section">
-      <p class="cs-section-label">08 — Reflection</p>
-      <h2>Structural decisions outweigh visual ones every time</h2>
-      <p>The most impactful decisions were structural, not visual: surfacing conflict detection inline instead of at checkout, and designing the edit flow to reuse existing components instead of building new ones. Both needed close collaboration with engineering from the start.</p>
-      <p>The competitor audit was more useful than I expected, mostly for showing what not to do. Every competitor had the same weakness: conflicts surfaced at checkout, after guests had already committed to an itinerary.</p>
-      <p>The problem was costing real revenue and client relationships. Grounding decisions in research and working within engineering constraints turned a fragmented flow into a product Agilysys could take to enterprise clients and win.</p>
+      <p class="cs-section-label">08 · Reflection</p>
+      <h2>Structure mattered more than visuals</h2>
+      <p>The decisions with the most impact were structural: flagging conflicts inline instead of at checkout, and reusing existing components for the edit flow. Both needed close collaboration with engineering from the start. The competitor audit was also more useful than I expected, mostly for showing me what not to do.</p>
+      <p>The old flow was fragmented, and it was costing real revenue and client relationships. Grounding decisions in research and working closely within engineering constraints turned it into a product Agilysys could take to enterprise clients and win.</p>
     </div>
 
   </div>
@@ -935,5 +950,6 @@
       });
     })();
   </script>
+<script src="assets/global/clips.js" defer></script>
 </body>
 </html>

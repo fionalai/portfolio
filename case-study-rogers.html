@@ -525,6 +525,17 @@
     @media (max-width: 360px) {
       .nav-links a, .nav-links a.active { padding: 0.5rem 0.75rem; }
     }
+
+    /* Clips and lead image */
+    .cs-lead { max-width: 900px; margin: 0 auto; padding: 2.5rem 3rem 0; }
+    .cs-lead img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 16px; }
+    .cs-figure-visual.clip { position: relative; padding: 0; min-height: 0; }
+    .cs-figure-visual.clip video { display: block; width: 100%; height: auto; }
+    .cs-figure-visual.clip-narrow video { max-width: 460px; -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+    .clip-toggle { position: absolute; right: 0.75rem; bottom: 0.75rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(17,17,17,0.72); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; }
+    .clip-toggle:hover { background: #111; }
+    .clip-toggle:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+    @media (max-width: 768px) { .cs-lead { padding: 1.5rem 1.5rem 0; } .cs-lead img { border-radius: 12px; } .clip-toggle { left: 0; right: auto; bottom: 0; background: transparent; } .clip-toggle:hover { background: transparent; } .clip-toggle svg { box-sizing: content-box; width: 10px; height: 10px; padding: 8px; border-radius: 50%; background: rgba(17,17,17,0.72); } }
   </style>
 </head>
 <body>
@@ -549,8 +560,8 @@
       <span class="tag">Purchase Flow</span>
     </div>
 
-    <h1>One checkout for every line: rebuilding the multi-line purchase flow at Rogers</h1>
-    <p class="cs-hero-sub">Redesigning a shared purchase flow so customers could buy multiple wireless lines in a single session, removing the biggest friction point for new customers at one of Canada's largest telcos.</p>
+    <h1>Letting Rogers customers buy multiple lines in one checkout</h1>
+    <p class="cs-hero-sub">I redesigned a shared purchase flow so customers could buy multiple wireless lines in a single session. That removed the biggest friction point for new customers at one of Canada's largest telcos.</p>
   </div>
 
   <div class="cs-overview">
@@ -571,15 +582,15 @@
   <div class="cs-glance">
     <div class="glance-card">
       <label>The problem</label>
-      <p>Buying more than one wireless line meant repeating the entire checkout for each one, with pricing that stayed unclear until late in the flow.</p>
+      <p>Buying more than one wireless line meant repeating the entire checkout for each one, and pricing stayed unclear until late in the flow.</p>
     </div>
     <div class="glance-card">
       <label>What I did</label>
-      <p>Mapped the dependencies of a purchase flow shared across teams, then redesigned the cart and pricing around multi-line orders, within back-end limits.</p>
+      <p>I mapped the dependencies of a purchase flow shared across teams, then redesigned the cart and pricing around multi-line orders, within the back end's limits.</p>
     </div>
     <div class="glance-card">
       <label>The result</label>
-      <p>For the first time, customers could complete a full multi-line order in one session, with trade-in and eSIM flows left undisrupted.</p>
+      <p>Customers could complete a full multi-line order in one session for the first time, and the trade-in and eSIM flows weren't disrupted.</p>
     </div>
   </div>
 
@@ -587,60 +598,60 @@
 
     <!-- CONTEXT -->
     <div class="cs-section">
-      <p class="cs-section-label">01 — Context</p>
-      <h2>One of Canada's largest telcos, with a checkout problem</h2>
-      <p>Rogers Wireless is the entry point for millions of new customers, known internally as New Activation Customers (NACs), who are buying phone plans and lines. But the purchase flow had a structural gap: there was no way to buy more than one line in a single session. Each line needed its own full checkout, start to finish.</p>
-      <p>For families, small businesses, and any customer adding multiple lines, this meant completing the same multi-step flow repeatedly. The drop-off rate was significant, and pricing confusion throughout the flow was making it worse.</p>
+      <p class="cs-section-label">01 · Context</p>
+      <h2>Every extra line meant another checkout</h2>
+      <p>Rogers Wireless is where millions of new customers, known internally as New Activation Customers (NACs), start when they buy phone plans and lines. But there was no way to buy more than one line in a single session. Each line needed its own full checkout, start to finish.</p>
+      <p>Families, small businesses, and anyone else adding multiple lines had to repeat the same multi-step flow. Drop-off was significant, and confusing pricing throughout the flow made it worse.</p>
 
     </div>
 
     <!-- PROBLEM -->
     <div class="cs-section">
-      <p class="cs-section-label">02 — Problem</p>
-      <h2>Two friction points, two hard constraints</h2>
-      <p>The lack of multi-line support was eroding trust at the most sensitive moment in the purchase journey, and unclear pricing was making it worse. Two constraints shaped what a fix could look like.</p>
+      <p class="cs-section-label">02 · Problem</p>
+      <h2>Two problems and two constraints</h2>
+      <p>The lack of multi-line support was costing trust at the most sensitive moment in the purchase, and unclear pricing made it worse. Two constraints limited what we could do about it.</p>
 
       <div class="process-steps">
         <div class="process-step">
           <div class="step-num">Problem</div>
           <h3>Repetitive checkout</h3>
-          <p>Customers buying plans for a family or team had to complete the full purchase journey separately for every line. Each repetition added friction and made it more likely they'd give up before finishing.</p>
+          <p>Customers buying plans for a family or team had to go through the full purchase again for every line. Each repeat added friction and made them more likely to give up before finishing.</p>
         </div>
         <div class="process-step">
           <div class="step-num">Problem</div>
           <h3>Pricing confusion</h3>
-          <p>Pricing on the site was frequently misinterpreted. Users couldn't tell what they'd actually be charged until late in the flow, which eroded trust right when it mattered most.</p>
+          <p>People often misread the pricing. They couldn't tell what they'd be charged until late in the flow, which eroded trust right when it mattered most.</p>
         </div>
         <div class="process-step">
           <div class="step-num">Constraint</div>
           <h3>Shared infrastructure</h3>
-          <p>The purchase flow was shared infrastructure, so any change affected multiple teams and ongoing projects at once. Designing in isolation wasn't an option.</p>
+          <p>Any change to the purchase flow affected multiple teams and ongoing projects at once, so I couldn't design it in isolation.</p>
         </div>
         <div class="process-step">
           <div class="step-num">Constraint</div>
           <h3>Back-end limits</h3>
-          <p>There was no existing multi-line functionality in the back-end architecture. The solution had to be grounded in what was actually buildable.</p>
+          <p>The back end had no multi-line functionality, so the solution had to be something we could build.</p>
         </div>
       </div>
     </div>
 
     <!-- RESEARCH -->
     <div class="cs-section">
-      <p class="cs-section-label">03 — Research & discovery</p>
-      <h2>Mapping constraints before touching a wireframe</h2>
-      <p>Because the purchase flow touched so many teams, I started by mapping stakeholder KPIs and the constraints of the existing flow structure before proposing anything. This kept us away from unnecessary design effort and toward practical, approvable solutions.</p>
-      <p>I also audited the purchase flows of Telus, Bell, Verizon, and AT&T. The finding was consistent: these platforms were bloated with marketing content at the exact moments users needed utility. Dynamic pricing was hidden until the cart stage, and cart summaries were minimal.</p>
+      <p class="cs-section-label">03 · Research & discovery</p>
+      <h2>Mapping the constraints first</h2>
+      <p>The purchase flow touched so many teams that I started by mapping stakeholder KPIs and the constraints of the existing flow, before proposing anything. It saved us unnecessary design work and kept us on practical solutions that could get approved.</p>
+      <p>I also audited the purchase flows of Telus, Bell, Verizon, and AT&T. Dynamic pricing stayed hidden until the cart, and cart summaries were minimal.</p>
 
       <div class="competitor-grid">
         <div class="competitor-card">
           <p class="competitor-card-label">Shared weakness across all competitors</p>
           <h3>Marketing over utility</h3>
-          <p>Every competitor prioritised promotional content at the moments users needed clarity, obscuring pricing and burying the cart under upsells.</p>
+          <p>Every competitor was bloated with promotions at the moments users needed clarity, which obscured pricing and buried the cart under upsells.</p>
         </div>
         <div class="competitor-card">
           <p class="competitor-card-label">The opportunity</p>
-          <h3>Transparency as differentiator</h3>
-          <p>Show the right information at the right moment: pricing upfront, and a cart summary that updates in real time.</p>
+          <h3>Transparent pricing could set Rogers apart</h3>
+          <p>Show pricing upfront, and update the cart summary in real time.</p>
         </div>
       </div>
 
@@ -651,14 +662,13 @@
         </div>
         <div class="cs-figure-caption">Competitor audit of Telus, Bell, Verizon, and AT&T: marketing over utility at every critical decision moment</div>
       </div>
-      <p>After research, four changes rose above the others as the highest-impact given the constraints: multi-line entry points in the cart, a cart rebuilt to manage multiple lines, a real-time pricing summary, and transparent pricing surfaced earlier in the flow, in that priority order. Several secondary adjustments were flagged within the checkout and configuration steps, but these four were the structural fixes the experience needed most.</p>
     </div>
 
     <!-- SYSTEMS -->
     <div class="cs-section">
-      <p class="cs-section-label">04 — Systemic work</p>
-      <h2>Building for scale, not just this flow</h2>
-      <p>Beyond individual screens, the single and multi-line flows were shared infrastructure, so a change to one had direct ripple effects on the other. I mapped these dependencies before any design decisions were locked. That meant making sure new components could handle asynchronous API failures, that existing single-line flows stayed intact, and that adjacent features (device trade-ins, eSIM activation) weren't disrupted.</p>
+      <p class="cs-section-label">04 · Systemic work</p>
+      <h2>Designing for two flows that share components</h2>
+      <p>The single-line and multi-line flows shared infrastructure, so a change to one rippled into the other. I mapped these dependencies before any design decisions were locked. New components had to handle asynchronous API failures, existing single-line flows had to stay intact, and adjacent features (device trade-ins, eSIM activation) couldn't be disrupted.</p>
       <div class="cs-figure">
         <div class="cs-figure-visual" style="padding:0;min-height:auto;">
           <img src="assets/rogers/rogers-flow-diagram.png" style="width:100%;display:block;" alt="Single vs multi-line flow diagram: shared components create bidirectional dependencies; a change to any shared component affects both flows simultaneously" />
@@ -672,13 +682,14 @@
         </div>
         <div class="cs-figure-caption">Purchase flow dependency map, charted before any design decisions were locked, with constraints and multi-line considerations annotated at each step</div>
       </div>
-      <p>I also authored documentation, usage guidelines, and contribution models so teams could autonomously adopt and build upon the system. A UI kit alone isn't enough. Teams need the context to use it correctly without depending on the original designer.</p>
+      <p>I also wrote documentation, usage guidelines, and contribution models so teams could adopt and build on the system themselves. A UI kit alone isn't enough, because teams need the context to use it correctly without depending on me.</p>
     </div>
 
     <!-- SOLUTIONS -->
     <div class="cs-section">
-      <p class="cs-section-label">05 — Solutions</p>
-      <h2>Four changes that fixed the flow</h2>
+      <p class="cs-section-label">05 · Solutions</p>
+      <h2>Four changes to the purchase flow</h2>
+      <p>Four changes stood out as the highest impact given the constraints, in this order: multi-line entry points in the cart, a cart rebuilt to manage multiple lines, a real-time pricing summary, and transparent pricing earlier in the flow. Several smaller adjustments were flagged in the checkout and configuration steps, but these four were the structural fixes the experience needed most.</p>
 
       <p class="nda-note">Final designs adjusted per NDA. Contact <a href="mailto:fionaqylai@gmail.com" style="color:var(--fg);">fionaqylai@gmail.com</a> for the full case study.</p>
 
@@ -687,64 +698,75 @@
         <div class="cs-figure-visual" style="padding:0;min-height:auto;">
           <img src="assets/rogers/rogers-multi-line-purchase-flow.png" style="width:100%;display:block;" alt="Redesigned cart with multi-line management" />
         </div>
-        <div class="cs-figure-caption">Fig 01 — Covers points 1, 2, and 3: multi-line entry points, cart redesigned for multi-line management, and dynamic cart summary with real-time pricing</div>
+        <div class="cs-figure-caption">Fig 01. Covers points 1, 2, and 3: multi-line entry points, cart redesigned for multi-line management, and dynamic cart summary with real-time pricing</div>
       </div>
 
       <div class="solution-block">
         <span class="addresses">Answers: Repetitive checkout</span>
         <h3>1. Multi-line entry points in the cart</h3>
-        <p>The most direct fix to the repetitive checkout problem: entry points within the shopping cart letting users add additional lines without leaving the purchase flow. Customers could now build their full order in one continuous session. This single structural change eliminated the core source of friction.</p>
+        <p>The most direct fix for repetitive checkout was adding entry points in the cart, so users could add lines without leaving the purchase flow. Customers could now build their full order in one continuous session, which eliminated the core source of friction.</p>
+        <div class="cs-figure">
+          <div class="cs-figure-visual" style="padding:0;min-height:auto;">
+            <img src="assets/rogers/checkout-before-after.png" width="2100" height="930" style="width:100%;height:auto;display:block;" alt="Before, three lines meant three full checkouts. After, customers add every line to one cart and check out once." loading="lazy" />
+          </div>
+          <div class="cs-figure-caption">Fig 02. Buying three lines, before and after.</div>
+        </div>
       </div>
 
       <div class="solution-block">
         <span class="addresses">Answers: Repetitive checkout</span>
         <h3>2. Cart redesigned for multi-line management</h3>
-        <p>The cart was rebuilt from scratch to support multiple lines. Shortcuts to duplicate, delete, and edit let customers manage a multi-line order easily. A clear entry point to add another line sits directly in the cart, so customers can keep going without leaving it.</p>
+        <p>The cart was rebuilt from scratch to support multiple lines. Customers can duplicate, delete, or edit each one with a shortcut, so a multi-line order stays easy to manage.</p>
       </div>
 
       <div class="solution-block">
         <span class="addresses">Answers: Pricing confusion</span>
         <h3>3. Dynamic cart summary</h3>
-        <p>A real-time pricing panel updating as users made selections. Users had a clear, running view of total cost at all times, removing pricing uncertainty as a reason to abandon mid-session. Seeing an accurate total in real time addressed the trust erosion that unclear pricing had been causing.</p>
+        <p>A pricing panel updates in real time as users make selections, so they always know the total cost. Pricing uncertainty was no longer a reason to abandon mid-session, and an accurate total addressed the trust problem that unclear pricing had caused.</p>
+        <div class="cs-figure">
+          <div class="cs-figure-visual clip clip-narrow" style="background:#F7F1F1;">
+            <video class="clip-video" src="assets/rogers/add-line.mp4" poster="assets/rogers/add-line.jpg" width="1170" height="1440" muted loop playsinline controls preload="none" aria-label="Adding a second line to the cart, with the line count, taxes, and monthly total updating"></video>
+          </div>
+          <div class="cs-figure-caption">Fig 03. Adding a second line updates the count, taxes, and monthly total. The plan selection step is skipped here.</div>
+        </div>
       </div>
 
       <div class="solution-block">
         <span class="addresses">Answers: Pricing confusion</span>
         <h3>4. Transparent pricing at the merchandising page</h3>
-        <p>I moved pricing upstream, showing it directly on the merchandising page instead of hiding it until the cart. Users could see what each plan cost, and what they'd save by adding multiple lines, before committing to any selection. This reduced misinterpretation and gave customers a reason to add more lines.</p>
+        <p>I moved pricing from the cart up to the merchandising page. Users could see what each plan cost, and what they'd save by adding multiple lines, before choosing anything. That reduced misreadings and gave customers a reason to add more lines.</p>
         <div class="cs-figure">
           <div class="cs-figure-visual" style="padding:0;min-height:auto;">
             <img src="https://fionaportfolio.figma.site/_assets/v11/bf7b466215ea99763a8a19716bbffb5a6c7b33f4.png" style="width:100%;display:block;" alt="Pricing shown on the merchandising page, before customers commit to a selection, reducing misinterpretation and encouraging multi-line purchases" />
           </div>
-          <div class="cs-figure-caption">Fig 02 — Pricing shown on the merchandising page, before customers commit to a selection, reducing misinterpretation and encouraging multi-line purchases</div>
+          <div class="cs-figure-caption">Fig 04. Pricing on the merchandising page, shown before customers commit to a selection</div>
         </div>
       </div>
     </div>
 
     <!-- OUTCOMES -->
     <div class="cs-section">
-      <p class="cs-section-label">06 — Outcomes</p>
-      <h2>For the first time, customers could complete a full multi-line order in one session</h2>
-      <p>The redesign removed the structural gap that had been driving high-intent drop-off, and the systemic work meant teams could build on top of it without depending on the original designer.</p>
+      <p class="cs-section-label">06 · Outcomes</p>
+      <h2>Customers could buy every line in one session for the first time</h2>
+      <p>Being able to build and complete a full multi-line order in one session removed the primary cause of high-intent drop-off in the purchase flow. The systemic work meant teams could build on it without depending on me.</p>
 
       <ul class="outcome-list">
-        <li>Customers could build and complete a full multi-line order in a single session for the first time, removing the primary cause of high-intent drop-off in the purchase flow</li>
-        <li>Pricing shown at the merchandising stage, before customers commit to a selection, closing the trust gap that had been driving mid-funnel abandonment</li>
-        <li>Cart redesign acknowledged in stakeholder review as the clearest UX improvement; duplicate/edit/remove shortcuts resolved a long-standing usability complaint</li>
-        <li>Adjacent features (trade-ins, eSIM activation) stayed undisrupted throughout the redesign</li>
+        <li>Pricing appears on the merchandising page, before customers commit to a selection, which closed the trust gap that had been driving mid-funnel abandonment</li>
+        <li>Stakeholders acknowledged the cart redesign in review as the clearest UX improvement, and the duplicate, edit, and remove shortcuts resolved a long-standing usability complaint</li>
+        <li>Adjacent features (trade-ins, eSIM activation) stayed undisrupted throughout</li>
       </ul>
 
       <div class="callout">
-        <p>"Adding an 'Add another line' entry point to the cart sounds simple, and structurally it was. But getting there meant mapping every stakeholder KPI and every back-end constraint first. The simplest solution took the most groundwork."</p>
+        <p>Adding an "Add another line" entry point to the cart sounds simple, and structurally it was. Getting there meant mapping every stakeholder KPI and every back-end constraint first.</p>
       </div>
     </div>
 
     <!-- REFLECTION -->
     <div class="cs-section">
-      <p class="cs-section-label">07 — Reflection</p>
-      <h2>Cross-functional alignment as a design discipline</h2>
-      <p>Working on shared infrastructure made it impossible to design in a vacuum. Every decision had ripple effects across teams and projects I had to account for before proposing anything. That constraint helped. It forced clearer thinking about scope, sequencing, and what "done" meant for each change.</p>
-      <p>The back-end constraint helped too. Because multi-line functionality didn't exist in the back end, we couldn't just wireframe an ideal state. We had to work directly with engineers to stress-test assumptions early and avoid late-stage blockers. That collaboration produced a better-scoped solution than UX-led exploration alone would have.</p>
+      <p class="cs-section-label">07 · Reflection</p>
+      <h2>How the constraints helped</h2>
+      <p>On shared infrastructure, every decision affected teams and projects I had to account for before proposing anything. It made me think harder about scope, sequencing, and what "done" meant for each change.</p>
+      <p>The back end had a similar effect. It had no multi-line functionality, so we couldn't just wireframe an ideal state. We worked directly with engineers to test assumptions early and avoid late-stage blockers, and got a better-scoped solution than UX exploration alone would have produced.</p>
     </div>
 
   </div>
@@ -800,5 +822,6 @@
       });
     })();
   </script>
+<script src="assets/global/clips.js" defer></script>
 </body>
 </html>
